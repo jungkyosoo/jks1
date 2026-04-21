@@ -118,6 +118,12 @@
       "type": "file"
     },
     {
+      "path": "src/app/globals.css",
+      "accessCount": 3,
+      "lastAccessed": 1776754253820,
+      "type": "file"
+    },
+    {
       "path": "vercel.json",
       "accessCount": 2,
       "lastAccessed": 1776749097200,
@@ -229,12 +235,6 @@
       "path": "src/components/ui/badge.tsx",
       "accessCount": 1,
       "lastAccessed": 1776748921470,
-      "type": "file"
-    },
-    {
-      "path": "src/app/globals.css",
-      "accessCount": 1,
-      "lastAccessed": 1776748934369,
       "type": "file"
     },
     {
@@ -361,6 +361,18 @@
       "path": "src/components/calendar/UserProfile.tsx",
       "accessCount": 1,
       "lastAccessed": 1776751445857,
+      "type": "file"
+    },
+    {
+      "path": ".claude/commands/pai/test.md",
+      "accessCount": 1,
+      "lastAccessed": 1776754235012,
+      "type": "file"
+    },
+    {
+      "path": ".pai/gstack.json",
+      "accessCount": 1,
+      "lastAccessed": 1776754240913,
       "type": "file"
     }
   ],
