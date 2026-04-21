@@ -1,0 +1,254 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1776744993204,
+  "projectRoot": "/Users/service/Desktop/kyosoo/test01/test02",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs",
+      "public",
+      "src",
+      "tests"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 1,
+      "lastAccessed": 1776744993188,
+      "keyFiles": [
+        "openspec.md"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 0,
+      "lastAccessed": 1776744993192,
+      "keyFiles": []
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1776744993192,
+      "keyFiles": []
+    },
+    "supabase": {
+      "path": "supabase",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1776744993193,
+      "keyFiles": [
+        "config.toml"
+      ]
+    },
+    "tests": {
+      "path": "tests",
+      "purpose": "Test files",
+      "fileCount": 0,
+      "lastAccessed": 1776744993193,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src/components/calendar/DayCell.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1776749123461,
+      "type": "file"
+    },
+    {
+      "path": "src/components/calendar/EventPanel.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1776749124789,
+      "type": "file"
+    },
+    {
+      "path": "vercel.json",
+      "accessCount": 2,
+      "lastAccessed": 1776749097200,
+      "type": "file"
+    },
+    {
+      "path": "docs/openspec.md",
+      "accessCount": 2,
+      "lastAccessed": 1776749168508,
+      "type": "file"
+    },
+    {
+      "path": "",
+      "accessCount": 1,
+      "lastAccessed": 1776745110265,
+      "type": "directory"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 1,
+      "lastAccessed": 1776745229909,
+      "type": "file"
+    },
+    {
+      "path": "tsconfig.json",
+      "accessCount": 1,
+      "lastAccessed": 1776745231104,
+      "type": "file"
+    },
+    {
+      "path": "next.config.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776745232281,
+      "type": "file"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "accessCount": 1,
+      "lastAccessed": 1776745233078,
+      "type": "file"
+    },
+    {
+      "path": "tailwind.config.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776745243840,
+      "type": "file"
+    },
+    {
+      "path": "next-env.d.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776745244355,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776748882391,
+      "type": "file"
+    },
+    {
+      "path": "src/types/calendar.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776748886704,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776748889520,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/calendar.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776748894045,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776748904108,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776748912559,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776748915131,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/label.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776748916684,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776748919100,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776748921470,
+      "type": "file"
+    },
+    {
+      "path": "src/app/globals.css",
+      "accessCount": 1,
+      "lastAccessed": 1776748934369,
+      "type": "file"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776748936884,
+      "type": "file"
+    },
+    {
+      "path": "src/hooks/useCalendar.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776748944943,
+      "type": "file"
+    },
+    {
+      "path": "src/components/calendar/CalendarHeader.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776748975267,
+      "type": "file"
+    },
+    {
+      "path": "src/components/calendar/CalendarGrid.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776748987277,
+      "type": "file"
+    },
+    {
+      "path": "src/components/calendar/EventDialog.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776749007916,
+      "type": "file"
+    },
+    {
+      "path": "src/components/calendar/CategoryManager.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776749023985,
+      "type": "file"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776749065972,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

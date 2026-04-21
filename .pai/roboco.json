@@ -1,0 +1,15 @@
+{
+  "version": "2.0",
+  "currentStage": "environment",
+  "stageHistory": [
+    {
+      "stage": "environment",
+      "status": "done",
+      "startedAt": "2026-04-21T04:15:47.066Z",
+      "by": "pai init",
+      "endedAt": "2026-04-21T04:16:23.801Z"
+    }
+  ],
+  "lock": null,
+  "gates": {}
+}
