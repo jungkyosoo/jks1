@@ -76,6 +76,12 @@
   },
   "hotPaths": [
     {
+      "path": ".env.local",
+      "accessCount": 5,
+      "lastAccessed": 1776751311544,
+      "type": "file"
+    },
+    {
       "path": "src/components/calendar/DayCell.tsx",
       "accessCount": 3,
       "lastAccessed": 1776749123461,
@@ -88,6 +94,30 @@
       "type": "file"
     },
     {
+      "path": "supabase/migrations/001_create_tables.sql",
+      "accessCount": 3,
+      "lastAccessed": 1776750622392,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "accessCount": 3,
+      "lastAccessed": 1776751461023,
+      "type": "file"
+    },
+    {
+      "path": "src/hooks/useCalendar.ts",
+      "accessCount": 3,
+      "lastAccessed": 1776751469371,
+      "type": "file"
+    },
+    {
+      "path": "src/middleware.ts",
+      "accessCount": 3,
+      "lastAccessed": 1776751915936,
+      "type": "file"
+    },
+    {
       "path": "vercel.json",
       "accessCount": 2,
       "lastAccessed": 1776749097200,
@@ -97,6 +127,12 @@
       "path": "docs/openspec.md",
       "accessCount": 2,
       "lastAccessed": 1776749168508,
+      "type": "file"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1776751497314,
       "type": "file"
     },
     {
@@ -154,12 +190,6 @@
       "type": "file"
     },
     {
-      "path": "src/lib/storage.ts",
-      "accessCount": 1,
-      "lastAccessed": 1776748889520,
-      "type": "file"
-    },
-    {
       "path": "src/lib/calendar.ts",
       "accessCount": 1,
       "lastAccessed": 1776748894045,
@@ -214,12 +244,6 @@
       "type": "file"
     },
     {
-      "path": "src/hooks/useCalendar.ts",
-      "accessCount": 1,
-      "lastAccessed": 1776748944943,
-      "type": "file"
-    },
-    {
       "path": "src/components/calendar/CalendarHeader.tsx",
       "accessCount": 1,
       "lastAccessed": 1776748975267,
@@ -244,9 +268,99 @@
       "type": "file"
     },
     {
-      "path": "src/app/page.tsx",
+      "path": "supabase/config.toml",
       "accessCount": 1,
-      "lastAccessed": 1776749065972,
+      "lastAccessed": 1776749540496,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/supabase.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776750113581,
+      "type": "file"
+    },
+    {
+      "path": "docs/recipes/oauth/guideline.md",
+      "accessCount": 1,
+      "lastAccessed": 1776750774443,
+      "type": "file"
+    },
+    {
+      "path": "docs/recipes/oauth/login_sample.html",
+      "accessCount": 1,
+      "lastAccessed": 1776750775040,
+      "type": "file"
+    },
+    {
+      "path": "supabase/migrations/20260421060000_add_users_and_user_id.sql",
+      "accessCount": 1,
+      "lastAccessed": 1776751321964,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/auth.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776751352170,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/supabase-admin.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776751353402,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/auth/login/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776751360072,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/auth/callback/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776751372563,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/auth/register/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776751378014,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/auth/email-login/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776751382189,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/auth/me/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776751383617,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/auth/logout/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776751384081,
+      "type": "file"
+    },
+    {
+      "path": "src/hooks/useAuth.ts",
+      "accessCount": 1,
+      "lastAccessed": 1776751395633,
+      "type": "file"
+    },
+    {
+      "path": "src/app/login/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776751436966,
+      "type": "file"
+    },
+    {
+      "path": "src/components/calendar/UserProfile.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1776751445857,
       "type": "file"
     }
   ],

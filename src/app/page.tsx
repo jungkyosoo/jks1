@@ -2,16 +2,20 @@
 
 import { useState, useCallback } from "react";
 import { useCalendar } from "@/hooks/useCalendar";
+import { useAuth } from "@/hooks/useAuth";
 import { CalendarHeader } from "@/components/calendar/CalendarHeader";
 import { CalendarGrid } from "@/components/calendar/CalendarGrid";
 import { EventPanel } from "@/components/calendar/EventPanel";
 import { EventDialog } from "@/components/calendar/EventDialog";
 import { CategoryManager } from "@/components/calendar/CategoryManager";
+import { UserProfile } from "@/components/calendar/UserProfile";
 import { Button } from "@/components/ui/button";
 import { Settings2, Plus } from "lucide-react";
 import type { CalendarEvent } from "@/types/calendar";
 
 export default function Home() {
+  const { user, loading: authLoading, logout } = useAuth();
+
   const {
     currentDate,
     setCurrentDate,
@@ -27,7 +31,7 @@ export default function Home() {
     addCategory,
     updateCategory,
     deleteCategory,
-  } = useCalendar();
+  } = useCalendar(user?.id);
 
   const [eventDialogOpen, setEventDialogOpen] = useState(false);
   const [categoryDialogOpen, setCategoryDialogOpen] = useState(false);
@@ -64,7 +68,7 @@ export default function Home() {
     setEventDialogOpen(true);
   }, []);
 
-  if (!isLoaded) {
+  if (authLoading || !isLoaded) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="w-8 h-8 border-3 border-coral-200 border-t-coral-500 rounded-full animate-spin" />
@@ -99,6 +103,7 @@ export default function Home() {
             >
               <Settings2 className="w-3.5 h-3.5" />
             </Button>
+            {user && <UserProfile user={user} onLogout={logout} />}
           </div>
         </div>
 

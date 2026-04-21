@@ -2,9 +2,9 @@
 
 import { useState, useCallback, useEffect } from "react";
 import type { CalendarEvent, Category } from "@/types/calendar";
-import { getEvents, saveEvents, getCategories, saveCategories } from "@/lib/storage";
+import * as storage from "@/lib/storage";
 
-export function useCalendar() {
+export function useCalendar(userId: string | undefined) {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [events, setEvents] = useState<CalendarEvent[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -12,37 +12,35 @@ export function useCalendar() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    setEvents(getEvents());
-    setCategories(getCategories());
-    setIsLoaded(true);
+    if (!userId) return;
+    async function load() {
+      const [cats, evts] = await Promise.all([
+        storage.getCategories(userId!),
+        storage.getEvents(userId!),
+      ]);
+      setCategories(cats);
+      setEvents(evts);
+      setIsLoaded(true);
+    }
+    load();
+  }, [userId]);
+
+  const addEvent = useCallback(async (event: Omit<CalendarEvent, "id">) => {
+    if (!userId) return;
+    const newEvent = await storage.addEvent(event, userId);
+    setEvents((prev) => [...prev, newEvent]);
+  }, [userId]);
+
+  const updateEvent = useCallback(async (id: string, updates: Partial<CalendarEvent>) => {
+    await storage.updateEvent(id, updates);
+    setEvents((prev) =>
+      prev.map((e) => (e.id === id ? { ...e, ...updates } : e))
+    );
   }, []);
 
-  const addEvent = useCallback((event: Omit<CalendarEvent, "id">) => {
-    const newEvent: CalendarEvent = {
-      ...event,
-      id: crypto.randomUUID(),
-    };
-    setEvents((prev) => {
-      const next = [...prev, newEvent];
-      saveEvents(next);
-      return next;
-    });
-  }, []);
-
-  const updateEvent = useCallback((id: string, updates: Partial<CalendarEvent>) => {
-    setEvents((prev) => {
-      const next = prev.map((e) => (e.id === id ? { ...e, ...updates } : e));
-      saveEvents(next);
-      return next;
-    });
-  }, []);
-
-  const deleteEvent = useCallback((id: string) => {
-    setEvents((prev) => {
-      const next = prev.filter((e) => e.id !== id);
-      saveEvents(next);
-      return next;
-    });
+  const deleteEvent = useCallback(async (id: string) => {
+    await storage.deleteEvent(id);
+    setEvents((prev) => prev.filter((e) => e.id !== id));
   }, []);
 
   const getEventsForDate = useCallback(
@@ -54,37 +52,23 @@ export function useCalendar() {
     [events]
   );
 
-  const addCategory = useCallback((category: Omit<Category, "id">) => {
-    const newCat: Category = {
-      ...category,
-      id: crypto.randomUUID(),
-    };
-    setCategories((prev) => {
-      const next = [...prev, newCat];
-      saveCategories(next);
-      return next;
-    });
+  const addCategory = useCallback(async (category: Omit<Category, "id">) => {
+    if (!userId) return;
+    const newCat = await storage.addCategory(category, userId);
+    setCategories((prev) => [...prev, newCat]);
+  }, [userId]);
+
+  const updateCategory = useCallback(async (id: string, updates: Partial<Category>) => {
+    await storage.updateCategory(id, updates);
+    setCategories((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, ...updates } : c))
+    );
   }, []);
 
-  const updateCategory = useCallback((id: string, updates: Partial<Category>) => {
-    setCategories((prev) => {
-      const next = prev.map((c) => (c.id === id ? { ...c, ...updates } : c));
-      saveCategories(next);
-      return next;
-    });
-  }, []);
-
-  const deleteCategory = useCallback((id: string) => {
-    setCategories((prev) => {
-      const next = prev.filter((c) => c.id !== id);
-      saveCategories(next);
-      return next;
-    });
-    setEvents((prev) => {
-      const next = prev.filter((e) => e.categoryId !== id);
-      saveEvents(next);
-      return next;
-    });
+  const deleteCategory = useCallback(async (id: string) => {
+    await storage.deleteCategory(id);
+    setCategories((prev) => prev.filter((c) => c.id !== id));
+    setEvents((prev) => prev.filter((e) => e.categoryId !== id));
   }, []);
 
   const getCategoryById = useCallback(
