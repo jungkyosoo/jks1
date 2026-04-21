@@ -76,6 +76,18 @@
   },
   "hotPaths": [
     {
+      "path": "src/app/api/auth/email-login/route.ts",
+      "accessCount": 6,
+      "lastAccessed": 1776754448903,
+      "type": "file"
+    },
+    {
+      "path": "src/app/api/auth/register/route.ts",
+      "accessCount": 6,
+      "lastAccessed": 1776754450769,
+      "type": "file"
+    },
+    {
       "path": ".env.local",
       "accessCount": 5,
       "lastAccessed": 1776751311544,
@@ -139,6 +151,12 @@
       "path": "src/app/page.tsx",
       "accessCount": 2,
       "lastAccessed": 1776751497314,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/supabase-admin.ts",
+      "accessCount": 2,
+      "lastAccessed": 1776754408793,
       "type": "file"
     },
     {
@@ -304,12 +322,6 @@
       "type": "file"
     },
     {
-      "path": "src/lib/supabase-admin.ts",
-      "accessCount": 1,
-      "lastAccessed": 1776751353402,
-      "type": "file"
-    },
-    {
       "path": "src/app/api/auth/login/route.ts",
       "accessCount": 1,
       "lastAccessed": 1776751360072,
@@ -319,18 +331,6 @@
       "path": "src/app/api/auth/callback/route.ts",
       "accessCount": 1,
       "lastAccessed": 1776751372563,
-      "type": "file"
-    },
-    {
-      "path": "src/app/api/auth/register/route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1776751378014,
-      "type": "file"
-    },
-    {
-      "path": "src/app/api/auth/email-login/route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1776751382189,
       "type": "file"
     },
     {

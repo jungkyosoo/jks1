@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { compare } from "bcryptjs";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { createSession } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
   const { email, password } = await request.json();
@@ -10,7 +12,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "이메일과 비밀번호를 입력해주세요." }, { status: 400 });
   }
 
-  const { data: user } = await supabaseAdmin
+  const { data: user } = await getSupabaseAdmin()
     .from("users")
     .select("id, name, email, password_hash, profile_photo_url, provider")
     .eq("email", email)

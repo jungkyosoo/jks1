@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { createSession } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -59,7 +61,7 @@ export async function GET(request: NextRequest) {
     const oauthUser = await userRes.json();
 
     // Upsert user in DB
-    const { data: dbUser, error: dbError } = await supabaseAdmin
+    const { data: dbUser, error: dbError } = await getSupabaseAdmin()
       .from("users")
       .upsert(
         {
@@ -88,14 +90,14 @@ export async function GET(request: NextRequest) {
     });
 
     // Ensure default categories exist for this user
-    const { data: existingCats } = await supabaseAdmin
+    const { data: existingCats } = await getSupabaseAdmin()
       .from("categories")
       .select("id")
       .eq("user_id", dbUser.id)
       .limit(1);
 
     if (!existingCats || existingCats.length === 0) {
-      await supabaseAdmin.from("categories").insert([
+      await getSupabaseAdmin().from("categories").insert([
         { name: "업무", color: "#0ea5e9", user_id: dbUser.id },
         { name: "개인", color: "#a855f7", user_id: dbUser.id },
         { name: "미팅", color: "#ff5733", user_id: dbUser.id },

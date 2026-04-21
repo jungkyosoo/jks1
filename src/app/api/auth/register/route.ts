@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hash } from "bcryptjs";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { createSession } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
   const { name, email, password } = await request.json();
@@ -15,7 +17,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Check if email exists
-  const { data: existing } = await supabaseAdmin
+  const { data: existing } = await getSupabaseAdmin()
     .from("users")
     .select("id")
     .eq("email", email)
@@ -27,7 +29,7 @@ export async function POST(request: NextRequest) {
 
   const passwordHash = await hash(password, 12);
 
-  const { data: user, error } = await supabaseAdmin
+  const { data: user, error } = await getSupabaseAdmin()
     .from("users")
     .insert({
       name,
@@ -43,7 +45,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Create default categories for new user
-  await supabaseAdmin.from("categories").insert([
+  await getSupabaseAdmin().from("categories").insert([
     { name: "업무", color: "#0ea5e9", user_id: user.id },
     { name: "개인", color: "#a855f7", user_id: user.id },
     { name: "미팅", color: "#ff5733", user_id: user.id },
