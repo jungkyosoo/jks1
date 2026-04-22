@@ -18,12 +18,34 @@ interface User {
   id: string;
   email: string;
   name: string;
-  role: 'admin' | 'member';
-  createdAt: Date;
+  profilePhotoUrl?: string;
+  provider: 'email' | 'officenext';
 }
 ```
 
-<!-- TODO: 프로젝트 고유 도메인 객체 추가. openspec.md의 엔드포인트가 요구하는 모델을 여기 먼저 정의 -->
+### CalendarEvent
+
+```ts
+interface CalendarEvent {
+  id: string;
+  title: string;
+  date: string;       // YYYY-MM-DD
+  startTime: string;  // HH:mm
+  endTime: string;    // HH:mm
+  categoryId: string;
+  memo: string;
+}
+```
+
+### Category
+
+```ts
+interface Category {
+  id: string;
+  name: string;
+  color: string; // hex color (#rrggbb)
+}
+```
 
 ### Session
 

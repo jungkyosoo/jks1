@@ -31,21 +31,36 @@
 - **Language**: TypeScript
 - **Frontend**: Next.js 15 (App Router)
 - **UI**: shadcn/ui + Tailwind CSS + Radix UI
-- **Database**: LocalStorage (브라우저)
+- **Database**: Supabase (PostgreSQL) — 사용자별 데이터 분리 (RLS)
+- **Auth**: OfficeNEXT OAuth + 이메일/비밀번호 (JWT 세션)
 - **Package Manager**: npm
 - **Deployment**: Vercel
 
 ## 5. API 엔드포인트 (Endpoints)
 
-> 이 프로젝트는 클라이언트 전용(LocalStorage)이므로 서버 API 없음.
-> 모든 데이터 연산은 클라이언트 사이드 함수로 처리.
+### 5-1. REST API (서버)
 
-| Function | 위치 | 설명 |
-|----------|------|------|
-| `getEvents()` | `src/lib/storage.ts` | 전체 일정 조회 |
-| `saveEvents()` | `src/lib/storage.ts` | 일정 목록 저장 |
-| `getCategories()` | `src/lib/storage.ts` | 전체 카테고리 조회 |
-| `saveCategories()` | `src/lib/storage.ts` | 카테고리 목록 저장 |
+| Method | Path | 설명 | 요청 | 응답 |
+|--------|------|------|------|------|
+| GET | `/api/auth/login` | OfficeNEXT OAuth 시작 | — | redirect |
+| POST | `/api/auth/email-login` | 이메일 로그인 | `{ email, password }` | `{ success: true }` |
+| POST | `/api/auth/register` | 이메일 회원가입 | `{ name, email, password }` | `{ success: true }` |
+| GET | `/api/auth/me` | 현재 세션 사용자 조회 | — | `User` |
+| POST | `/api/auth/logout` | 로그아웃 | — | `{ success: true }` |
+| GET | `/auth/callback` | OAuth 콜백 처리 | `?code&state` | redirect |
+
+### 5-2. 클라이언트 데이터 함수 (`src/lib/storage.ts`)
+
+| Function | 시그니처 | 설명 |
+|----------|----------|------|
+| `getEvents` | `(userId: string) => Promise<CalendarEvent[]>` | 사용자 일정 전체 조회 |
+| `addEvent` | `(event: Omit<CalendarEvent, "id">, userId: string) => Promise<CalendarEvent>` | 일정 추가 |
+| `updateEvent` | `(id: string, updates: Partial<CalendarEvent>) => Promise<void>` | 일정 수정 |
+| `deleteEvent` | `(id: string) => Promise<void>` | 일정 삭제 |
+| `getCategories` | `(userId: string) => Promise<Category[]>` | 사용자 카테고리 전체 조회 |
+| `addCategory` | `(cat: Omit<Category, "id">, userId: string) => Promise<Category>` | 카테고리 추가 |
+| `updateCategory` | `(id: string, updates: Partial<Category>) => Promise<void>` | 카테고리 수정 |
+| `deleteCategory` | `(id: string) => Promise<void>` | 카테고리 삭제 (연결 이벤트 포함) |
 
 ## 6. 비기능 요구사항
 
